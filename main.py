@@ -100,13 +100,15 @@ def main():
                 d[t] = [qi]
             else:
                 lst.append(qi)
-    ans = [0] * q
+    ans = [-1] * q  # unreachable by default; s==t set to 0 below
     use_dial = maxw <= 2
     for s, tmap in by_src.items():
         self_q = tmap.get(s)
         if self_q is not None:
             for qi in self_q:
                 ans[qi] = 0
+        if m == 0:
+            continue  # no edges: every non-self query stays -1
         targets = [t for t in tmap if t != s]
         if not targets:
             continue
